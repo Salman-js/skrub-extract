@@ -89,7 +89,7 @@ npm test && npm run build
 npm link                             # optional: expose `skrub-extract` bin
 ```
 
-`skrub-exporters` is optional (CLI `--format` only). Create the npm org `@skrub` before the first publish (`npm publish --access public`).
+`skrub-exporters` is optional (CLI `--format` only) and will be published separately.
 
 ## License
 
