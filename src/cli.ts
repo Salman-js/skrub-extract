@@ -4,9 +4,10 @@
  *
  * Font binaries are never downloaded by this CLI.
  */
+import { realpathSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { capturePage } from "./capture/page.js";
 
 type CliArgs = {
@@ -111,7 +112,7 @@ async function tryExport(
   }
 }
 
-async function main(): Promise<number> {
+export async function main(): Promise<number> {
   let args: CliArgs;
   try {
     args = parseArgs(process.argv);
@@ -188,11 +189,18 @@ async function main(): Promise<number> {
   return 0;
 }
 
-const isDirect =
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1]!)).href;
+/** True when this module is the process entry (e.g. `node dist/cli.js`). */
+function isDirectCliEntrypoint(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return realpathSync(entry) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
 
-if (isDirect) {
+if (isDirectCliEntrypoint()) {
   main()
     .then((code) => process.exit(code))
     .catch((err) => {

@@ -1,14 +1,46 @@
-# `skrub-extract`
+# skrub-extract
 
-Playwright engine that opens a public URL and extracts **design tokens**, **component clusters**, and **hover/focus computed styles**. No database, object storage, or hosted product dependencies.
+[![npm](https://img.shields.io/npm/v/skrub-extract.svg)](https://www.npmjs.com/package/skrub-extract)
+[![CI](https://github.com/Salman-js/skrub-extract/actions/workflows/ci.yml/badge.svg)](https://github.com/Salman-js/skrub-extract/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Font binaries are never downloaded by default.** The engine reports Google Fonts / Fontsource URL references. Opt-in downloading is available for hosts that store fonts themselves — **you own the font licenses**.
+Playwright engine that measures a site's design tokens, components, fonts, and hover/focus styles.
+
+![skrub-extract demo](docs/demo.gif)
+
+## Quick start
+
+```bash
+npx skrub-extract https://example.com
+# Chromium once per machine (Playwright)
+npx playwright install chromium
+```
+
+Writes `result.json` (and `screenshot.jpg` when available) under `./skrub-extract-out` by default. Pass `--out dir` to choose the directory, or `--format <name>` when `skrub-exporters` is installed.
+
+### What you get
+
+Against a live page the CLI reports stage progress, then a short totals line:
+
+```text
+Capturing https://stripe.com …
+  stage: opening_page
+  stage: reading_styles
+  stage: screenshots
+  stage: extracting
+Wrote /tmp/skrub-demo/result.json
+Wrote /tmp/skrub-demo/screenshot.jpg
+Done: 134 colors, 372 components
+```
+
+`result.json` includes token inventories (colors, typography, spacing, radii, shadows, fonts, …), component clusters with computed styles per state (default / hover / focus / …), viewport metadata, and font face URL references (binaries are not downloaded unless you opt in).
+
+Regenerate the demo GIF with [VHS](https://github.com/charmbracelet/vhs): `vhs docs/demo.tape`.
 
 ## Install
 
 ```bash
 npm install skrub-extract
-# Chromium (once per machine)
 npx playwright install chromium
 ```
 
@@ -46,6 +78,8 @@ console.log(inspected.component.states.map((s) => s.name));
 await assertSafeUrl("https://example.com"); // SSRF guard
 ```
 
+**Font binaries are never downloaded by default.** The engine reports Google Fonts / Fontsource URL references. Opt-in downloading is available for hosts that store fonts themselves — **you own the font licenses**.
+
 ### Font hooks
 
 ```ts
@@ -67,7 +101,7 @@ npx skrub-extract https://example.com --out ./out
 npx skrub-extract https://example.com --format tailwind-v4 --out ./out
 ```
 
-Writes `result.json` (and `screenshot.jpg` when available). With `--format` and `skrub-exporters` installed, also writes files under `out/export/`.
+With `--format` and `skrub-exporters` installed, also writes files under `out/export/`.
 
 Fixture / local pages:
 
