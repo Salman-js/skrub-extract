@@ -1,6 +1,6 @@
 {
   "name": "skrub-extract",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Playwright design-token and component capture engine (computed styles, hover/focus, fonts)",
   "license": "MIT",
   "type": "module",
@@ -26,7 +26,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run",
+    "test": "npm run build && vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "oxlint src tests"
   },
