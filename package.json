@@ -1,0 +1,53 @@
+{
+  "name": "@skrub/extract",
+  "version": "0.1.0",
+  "description": "Playwright design-token and component capture engine (computed styles, hover/focus, fonts)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "skrub-extract": "./bin/skrub-extract.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint src tests"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "oxlint": "^1.94.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "design-tokens",
+    "playwright",
+    "css",
+    "capture",
+    "tailwind",
+    "components"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

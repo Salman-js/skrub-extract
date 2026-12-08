@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sign in to continue</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: #0b1220;
+        color: #e2e8f0;
+      }
+      .panel {
+        width: min(360px, 92vw);
+        padding: 32px;
+        border-radius: 12px;
+        background: #111827;
+        border: 1px solid #1f2937;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #94a3b8;
+      }
+      input {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: inherit;
+      }
+      button {
+        width: 100%;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel" data-testid="login-wall">
+      <h1>Sign in to continue</h1>
+      <p>Please log in to access this page.</p>
+      <form>
+        <input type="email" placeholder="Email" aria-label="Email" />
+        <input type="password" placeholder="Password" aria-label="Password" />
+        <button type="submit">Log in</button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Marketing site with footer widgets</title>
+  </head>
+  <body>
+    <header><h1>Ship faster with Acme</h1></header>
+    <main>
+      <p>
+        Acme helps teams design, build, and launch products. Explore docs,
+        pricing, customers, and a full component library below. This page has
+        plenty of real marketing content so a hidden captcha widget in the DOM
+        must not trip bot detection.
+      </p>
+      <p>
+        Features include analytics, collaboration, access controls, and
+        integrations with GitHub, Slack, Linear, and Notion. Join thousands of
+        companies shipping every week.
+      </p>
+      <section>
+        <h2>Customers</h2>
+        <p>Trusted by product teams at startups and enterprises worldwide.</p>
+        <ul>
+          <li>Northwind</li>
+          <li>Contoso</li>
+          <li>Adventure Works</li>
+        </ul>
+      </section>
+    </main>
+    <!-- Hidden/footer reCAPTCHA markup that must NOT fail the capture -->
+    <div id="recaptcha" class="g-recaptcha" data-sitekey="fake" style="display: none"></div>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  </body>
+</html>
