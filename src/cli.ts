@@ -25,7 +25,7 @@ Usage:
 
 Options:
   --out <dir>         Output directory (default: ./skrub-extract-out)
-  --format <name>     Also write @skrub/exporters output when that package
+  --format <name>     Also write skrub-exporters output when that package
                       is installed: tailwind-v4 | tailwind-v3 | css-variables |
                       dtcg | cva-react
   --download-fonts    Opt-in: download unknown font files (YOU own licenses)
@@ -91,7 +91,7 @@ async function tryExport(
   try {
     // Optional companion package — may be absent in standalone installs.
     const mod = (await import(
-      /* webpackIgnore: true */ "@skrub/exporters" as string
+      /* webpackIgnore: true */ "skrub-exporters" as string
     )) as {
       exportCapture: (
         format: string,
@@ -103,7 +103,7 @@ async function tryExport(
     const message = err instanceof Error ? err.message : String(err);
     if (/Cannot find package|Cannot find module|ERR_MODULE_NOT_FOUND/i.test(message)) {
       console.error(
-        "Format export requires @skrub/exporters to be installed alongside @skrub/extract.",
+        "Format export requires skrub-exporters to be installed alongside skrub-extract.",
       );
       return null;
     }

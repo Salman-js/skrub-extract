@@ -1,5 +1,5 @@
 {
-  "name": "@skrub/extract",
+  "name": "skrub-extract",
   "version": "0.1.0",
   "description": "Playwright design-token and component capture engine (computed styles, hover/focus, fonts)",
   "license": "MIT",
@@ -49,5 +49,14 @@
   ],
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Salman-js/skrub-extract.git"
+  },
+  "homepage": "https://github.com/Salman-js/skrub-extract#readme",
+  "bugs": {
+    "url": "https://github.com/Salman-js/skrub-extract/issues"
+  },
+  "author": "Salman-js"
 }

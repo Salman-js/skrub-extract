@@ -1,4 +1,4 @@
-# `@skrub/extract`
+# `skrub-extract`
 
 Playwright engine that opens a public URL and extracts **design tokens**, **component clusters**, and **hover/focus computed styles**. No database, object storage, or hosted product dependencies.
 
@@ -7,7 +7,7 @@ Playwright engine that opens a public URL and extracts **design tokens**, **comp
 ## Install
 
 ```bash
-npm install @skrub/extract
+npm install skrub-extract
 # Chromium (once per machine)
 npx playwright install chromium
 ```
@@ -15,7 +15,7 @@ npx playwright install chromium
 Optional export formats:
 
 ```bash
-npm install @skrub/exporters
+npm install skrub-exporters
 ```
 
 Requires **Node.js ≥ 22**.
@@ -23,7 +23,7 @@ Requires **Node.js ≥ 22**.
 ## Library
 
 ```ts
-import { capturePage, inspectElement, assertSafeUrl } from "@skrub/extract";
+import { capturePage, inspectElement, assertSafeUrl } from "skrub-extract";
 
 const outcome = await capturePage({
   url: "https://example.com",
@@ -67,7 +67,7 @@ npx skrub-extract https://example.com --out ./out
 npx skrub-extract https://example.com --format tailwind-v4 --out ./out
 ```
 
-Writes `result.json` (and `screenshot.jpg` when available). With `--format` and `@skrub/exporters` installed, also writes files under `out/export/`.
+Writes `result.json` (and `screenshot.jpg` when available). With `--format` and `skrub-exporters` installed, also writes files under `out/export/`.
 
 Fixture / local pages:
 
@@ -89,7 +89,7 @@ npm test && npm run build
 npm link                             # optional: expose `skrub-extract` bin
 ```
 
-`@skrub/exporters` is optional (CLI `--format` only). Create the npm org `@skrub` before the first publish (`npm publish --access public`).
+`skrub-exporters` is optional (CLI `--format` only). Create the npm org `@skrub` before the first publish (`npm publish --access public`).
 
 ## License
 

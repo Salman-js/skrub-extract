@@ -1,5 +1,5 @@
 /**
- * @skrub/extract — Playwright design-token / component capture engine.
+ * skrub-extract — Playwright design-token / component capture engine.
  *
  * No Postgres, object storage, or product domains. Font binaries are never
  * downloaded unless you opt in (you own the licenses).
